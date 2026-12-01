@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>إلى صديقتي ريما</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#eef0fb; --bg2:#dfe3f7; --card:#fffdfa; --ink:#241a45; --muted:#5f567f;
+  --gold:#a8681f; --rose:#c2486d; --line:rgba(168,104,31,.45); --seal:#b3264f;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0f0b24; --bg2:#1a1240; --card:#1b1438; --ink:#f4ecff; --muted:#b7aad6;
+    --gold:#f0c26a; --rose:#ff8fb1; --line:rgba(240,194,106,.45); --seal:#d63a67;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0f0b24; --bg2:#1a1240; --card:#1b1438; --ink:#f4ecff; --muted:#b7aad6;
+  --gold:#f0c26a; --rose:#ff8fb1; --line:rgba(240,194,106,.45); --seal:#d63a67;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  background:radial-gradient(120% 80% at 50% 0%, var(--bg2), var(--bg) 70%) var(--bg);
+  font-family:"Tajawal","Segoe UI",Tahoma,sans-serif; line-height:1.95; overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg2)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:28px 18px 48px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+h1,h2,.display{font-family:"Reem Kufi","Tajawal",serif;font-weight:700;margin:0}
+
+/* envelope stage */
+#stage{text-align:center;transition:opacity .5s,transform .5s}
+#stage.gone{opacity:0;transform:scale(.9);pointer-events:none;position:absolute;inset:0}
+.env{width:min(300px,78vw);margin:0 auto 22px;aspect-ratio:3/2;position:relative;border-radius:10px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 18px 40px rgba(20,10,60,.28)}
+.env::before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(to bottom right,transparent 49.4%,var(--line) 50%,transparent 50.6%) 0 0/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.4%,var(--line) 50%,transparent 50.6%) 100% 0/50% 100% no-repeat}
+.rose{position:absolute;top:50%;left:50%;width:96px;height:96px;margin:-48px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.08)}}
+#stage h1{font-size:1.7rem;margin-bottom:6px}
+#stage p{margin:0 0 20px;color:var(--muted)}
+button{font:700 1.05rem "Tajawal",sans-serif;cursor:pointer;border:0;border-radius:999px;padding:12px 30px;color:#fff;background:linear-gradient(135deg,var(--rose),var(--seal));box-shadow:0 8px 20px rgba(179,38,79,.35)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none;font-size:.95rem;padding:9px 20px}
+button.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+/* letter */
+#decree{display:none;transition:opacity .6s}
+#decree.show{display:block}
+#decree.closing{opacity:0;pointer-events:none}
+.paper{background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:30px 24px 26px;position:relative;box-shadow:0 20px 50px rgba(20,10,60,.3)}
+.paper::before{content:"";position:absolute;inset:7px;border:1px solid var(--line);border-radius:3px;pointer-events:none}
+.head{text-align:center;margin-bottom:16px}
+.head h2{font-size:1.6rem;line-height:1.6;color:var(--rose)}
+.paper p{margin:0 0 12px;font-size:1.08rem}
+.paper p.sign{margin-top:20px;padding-top:14px;border-top:1px dashed var(--line);color:var(--gold);font-weight:700;font-family:"Reem Kufi","Tajawal",serif;font-size:1.2rem}
+.paper p.night{margin:6px 0 0;text-align:center;color:var(--muted)}
+.step{opacity:0;transform:translateY(8px)}
+.show .step{animation:in .6s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.actions{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px;text-align:center}
+.actions .hint{margin:0;color:var(--muted);font-weight:500}
+
+/* finale controls */
+#fin{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 14px;opacity:0;pointer-events:none;transition:opacity .6s}
+#fin.on{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.rose,button.pulse{animation:none}.show .step{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+  <section id="stage">
+    <div class="env">
+      <svg class="rose" viewBox="0 0 100 100" aria-label="وردة" role="img">
+        <g fill="#2f8f5b"><ellipse cx="25" cy="74" rx="17" ry="7" transform="rotate(-28 25 74)"/><ellipse cx="75" cy="74" rx="17" ry="7" transform="rotate(28 75 74)"/></g>
+        <circle cx="50" cy="46" r="34" fill="#c92f5f"/>
+        <path d="M18 40c6-16 22-24 36-20 14 4 26 16 26 30 0 16-14 28-30 28-18 0-32-12-32-26z" fill="#e0527c" stroke="#8f1a40" stroke-width="1.2"/>
+        <path d="M30 42c4-10 14-16 24-14 10 2 18 10 18 20 0 11-10 19-21 19-13 0-22-9-21-25z" fill="#c92f5f" stroke="#8f1a40" stroke-width="1.2"/>
+        <path d="M40 44c3-6 9-9 15-7 6 2 10 7 9 13-1 7-7 11-14 10-8-1-13-8-10-16z" fill="#e0527c" stroke="#8f1a40" stroke-width="1.2"/>
+        <path d="M47 47c2-3 6-4 9-2 3 2 3 6 1 8-3 3-8 3-10 0-1-2-1-4 0-6z" fill="#a81f4b" stroke="#8f1a40" stroke-width="1"/>
+      </svg>
+    </div>
+    <h1>وردة ورسالة لكِ يا ريما</h1>
+    <p>وصلتكِ رسالة من صديق عزيز</p>
+    <button id="open">افتحي الرسالة</button>
+  </section>
+
+  <section id="decree" aria-live="polite">
+    <article class="paper">
+      <header class="head step" style="animation-delay:.1s"><h2>الى صديقتي ريما جديد 🤝✨</h2></header>
+      <p class="step" style="animation-delay:.8s">كل الحترام لك يا صديقتي الطفوله 🤝✨</p>
+      <p class="step" style="animation-delay:1.5s">كل سنه و انتي بخير و صحه و سعاده 🤝🔊</p>
+      <p class="step" style="animation-delay:2.2s">و شوفك كل سنه عم تكبري و تكبر احلامك معك 🤝✨</p>
+      <p class="step" style="animation-delay:2.9s">نشالله شوفك تحققي كلشي ب بالك و شوفك احلى دكتوره يا ريما ✨🤝</p>
+      <p class="step" style="animation-delay:3.6s">و بعرفك قويه و قد التحضيريه و نشالله تتخصصي ب المجال الي تحبيه 🤝✨</p>
+      <p class="step" style="animation-delay:4.3s">و الانك غاليه و رفقتنا حلوه و قويه حبيت اعمل هاد الشي لالك 🤝✨</p>
+      <p class="step" style="animation-delay:5s">و شكرا لالك ع كل مساعده و ملاحظه قلتيلي ياها لاطور من نفسي 🤝✨</p>
+      <p class="step" style="animation-delay:5.7s">و نشالله شوفك عم تحققي احلامك و نلتقي ب المانيا 🤝✨</p>
+      <p class="sign step" style="animation-delay:6.4s">مع تحياتي رفيقك احمد منصور🤝</p>
+      <p class="night step" style="animation-delay:7s">تصبحي على خير ✨</p>
+    </article>
+    <div class="actions">
+      <p class="hint step" style="animation-delay:7.6s">اضغطي على المزيد من الألعاب النارية 👇</p>
+      <div class="step" style="animation-delay:8s"><button id="boom" class="pulse">المزيد من الألعاب النارية 🎆</button></div>
+    </div>
+  </section>
+</main>
+
+<div id="fin">
+  <button id="replay">شاهديها مرة أخرى</button>
+  <button id="reread" class="ghost">اقرئي الرسالة</button>
+</div>
+
+<script>
+(function(){
+  var cv=document.getElementById('fx'),cx=cv.getContext('2d'),W,H,dpr=Math.min(window.devicePixelRatio||1,2);
+  var parts=[],shapes=[],rockets=[],cols=['#f0c26a','#ff8fb1','#8fd3ff','#c9a6ff','#ffe9a8','#ff7a9f'];
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HOLD=6.5;
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+  addEventListener('resize',size);size();
+
+  var fontReady=Promise.resolve();
+  try{if(document.fonts&&document.fonts.load){fontReady=document.fonts.load('700 130px "Reem Kufi"','ريما').catch(function(){})}}catch(e){}
+
+  function burst(x,y){
+    var c=cols[Math.floor(Math.random()*cols.length)],n=reduce?14:56;
+    for(var i=0;i<n;i++){
+      var a=Math.PI*2*i/n,v=1.5+Math.random()*3.2;
+      parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c:Math.random()<.25?'#ffffff':c});
+    }
+  }
+  function rnd(){burst(W*(.15+Math.random()*.7),H*(.12+Math.random()*.4))}
+  function ease3(p){return 1-Math.pow(1-p,3)}
+
+  /* rocket: rises from the bottom to (x,ty), then calls cb */
+  function launch(x,ty,dur,cb){rockets.push({x:x,y0:H+10,ty:ty,t0:performance.now(),dur:dur,cb:cb,y:H})}
+
+  /* shapes made of glowing points that fly out from the burst and settle into a figure */
+  function explodeShape(pts,bx,by){
+    var now=performance.now();
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];
+      shapes.push({x0:bx,y0:by,x:p.x,y:p.y,c:p.c,born:now,d:Math.random()*.18});
+    }
+    burst(bx,by);burst(bx,by);
+  }
+  function makeRose(x0,y0,R){
+    var pts=[],i,a,r;
+    function add(x,y,c){pts.push({x:x0+x,y:y0+y,c:c})}
+    for(i=0;i<72;i++){a=i/72*Math.PI*2;r=R*(0.78+0.22*Math.cos(5*a));add(r*Math.cos(a),r*Math.sin(a),'#ff4f81')}
+    for(i=0;i<46;i++){a=i/46*Math.PI*2;r=R*0.58*(0.78+0.22*Math.cos(5*a+0.63));add(r*Math.cos(a),r*Math.sin(a),'#ff8fb1')}
+    for(i=0;i<36;i++){a=i/36*Math.PI*4;r=R*0.3*(a/(Math.PI*4));add(r*Math.cos(a),r*Math.sin(a),'#ffd1e0')}
+    for(i=0;i<18;i++){add(0,R*0.85+i*R*0.065,'#4fd18b')}
+    for(i=0;i<10;i++){var t=i/9;
+      add(t*R*0.55,R*1.3-Math.sin(t*Math.PI)*R*0.2-t*R*0.2,'#4fd18b');
+      add(-t*R*0.55,R*1.55-Math.sin(t*Math.PI)*R*0.2-t*R*0.2,'#4fd18b');}
+    return pts;
+  }
+  function makeText(txt,x0,y0,wTarget){
+    var o=document.createElement('canvas'),w=520,h=220;o.width=w;o.height=h;
+    var c=o.getContext('2d');c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
+    c.font='700 130px "Reem Kufi","Tajawal","Segoe UI",Tahoma,sans-serif';
+    var m=c.measureText(txt).width;c.fillText(txt,w/2,h/2);
+    var d=c.getImageData(0,0,w,h).data,pts=[],s=wTarget/Math.max(m,1),step=3,x,y;
+    for(y=0;y<h;y+=step)for(x=0;x<w;x+=step){
+      if(d[(y*w+x)*4+3]>128)pts.push({x:x0+(x-w/2)*s,y:y0+(y-h/2)*s,c:(x+y)%2?'#ffd36e':'#fff0b8'});
+    }
+    return pts;
+  }
+
+  function loop(){
+    var now=performance.now(),i;
+    cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.18)';cx.fillRect(0,0,W,H);
+    cx.globalCompositeOperation='source-over';
+    for(i=parts.length-1;i>=0;i--){
+      var p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life-=.011;
+      if(p.life<=0){parts.splice(i,1);continue}
+      cx.globalAlpha=p.life;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2,0,6.3);cx.fill();
+    }
+    for(i=rockets.length-1;i>=0;i--){
+      var r=rockets[i],pr=(now-r.t0)/r.dur;
+      if(pr>=1){rockets.splice(i,1);r.cb();continue}
+      r.y=r.y0+(r.ty-r.y0)*(1-(1-pr)*(1-pr));
+      parts.push({x:r.x+(Math.random()-.5)*3,y:r.y+6,vx:(Math.random()-.5)*.5,vy:.5+Math.random()*.6,life:.55,c:'#ffd36e'});
+      cx.globalAlpha=1;cx.fillStyle='#fff6d6';cx.beginPath();cx.arc(r.x,r.y,3.2,0,6.3);cx.fill();
+    }
+    for(i=shapes.length-1;i>=0;i--){
+      var s=shapes[i],age=(now-s.born)/1000-s.d;
+      if(age<0)continue;
+      var x,y,al=1;
+      if(age<1.3){var e=ease3(age/1.3);x=s.x0+(s.x-s.x0)*e;y=s.y0+(s.y-s.y0)*e}
+      else{x=s.x+Math.sin(now/300+s.d*40)*.6;y=s.y+Math.cos(now/280+s.d*30)*.6;al=.78+.22*Math.sin(now/130+s.d*60)}
+      if(age>HOLD){var f=1-(age-HOLD)/1.2;if(f<=0){shapes.splice(i,1);continue}al*=f}
+      cx.globalAlpha=al;cx.fillStyle=s.c;cx.beginPath();cx.arc(x,y,2.4,0,6.3);cx.fill();
+    }
+    cx.globalAlpha=1;requestAnimationFrame(loop);
+  }
+  loop();
+
+  var auto=null,fin=document.getElementById('fin'),timers=[];
+  function startAuto(){clearInterval(auto);auto=setInterval(rnd,1400)}
+  function stopAuto(){clearInterval(auto)}
+  function volley(){for(var i=0;i<5;i++)setTimeout(rnd,i*260)}
+  function later(fn,ms){timers.push(setTimeout(fn,ms))}
+  addEventListener('pointerdown',function(e){if(e.target.tagName!=='BUTTON')burst(e.clientX,e.clientY)});
+
+  /* finale: rocket 1 at the top becomes a rose, rocket 2 below it becomes the name */
+  function finale(){
+    stopAuto();timers.forEach(clearTimeout);timers=[];fin.classList.remove('on');
+    var R=Math.min(W*0.22,88),y1=H*0.22,y2=H*0.62,tw=Math.min(W*0.8,360);
+    launch(W/2,y1,950,function(){explodeShape(makeRose(W/2,y1,R),W/2,y1)});
+    later(function(){
+      launch(W/2,y2,900,function(){
+        fontReady.then(function(){explodeShape(makeText('ريما',W/2,y2,tw),W/2,y2)});
+      });
+    },1500);
+    later(function(){fin.classList.add('on')},6500);
+    later(startAuto,10500);
+  }
+
+  var stage=document.getElementById('stage'),decree=document.getElementById('decree');
+  document.getElementById('open').onclick=function(){
+    stage.classList.add('gone');
+    setTimeout(function(){stage.style.display='none';decree.classList.add('show');window.scrollTo(0,0)},450);
+    volley();startAuto();
+  };
+  document.getElementById('boom').onclick=function(){
+    decree.classList.add('closing');
+    setTimeout(function(){decree.style.display='none';decree.classList.remove('show','closing');window.scrollTo(0,0);finale()},650);
+  };
+  document.getElementById('replay').onclick=finale;
+  document.getElementById('reread').onclick=function(){
+    stopAuto();timers.forEach(clearTimeout);timers=[];fin.classList.remove('on');
+    decree.style.display='';decree.classList.remove('show');void decree.offsetWidth;decree.classList.add('show');
+    window.scrollTo(0,0);volley();startAuto();
+  };
+})();
+</script>
+</body>
+</html>
