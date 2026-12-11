@@ -70,6 +70,11 @@ body.intro main{opacity:0;pointer-events:none}
 #intro.swap .bulb{animation:tw 1.5s ease-in-out infinite}
 #intro.swap .tstar{filter:drop-shadow(0 0 6px #ffd54a)}
 @keyframes tw{0%,100%{opacity:.3}50%{opacity:1}}
+/* music */
+#mus{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:6;width:42px;height:42px;padding:0;font-size:1.2rem;line-height:1;border-radius:50%;background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.3);display:grid;place-items:center}
+#mhint{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;text-align:center;font-size:.9rem;color:var(--muted);pointer-events:none;transition:opacity .8s;animation:mh 2s ease-in-out infinite}
+#mhint.off{opacity:0;animation:none}
+@keyframes mh{50%{opacity:.45}}
 /* tree grows layer by layer */
 .tier{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:tierIn .7s cubic-bezier(.2,1.3,.4,1) forwards}
 @keyframes tierIn{from{opacity:0;transform:scale(.55,.1) translateY(4px)}to{opacity:1;transform:none}}
@@ -129,6 +134,8 @@ button.pulse{animation:pulse 1.8s ease-in-out infinite}
 <canvas id="fx" aria-hidden="true"></canvas>
 <canvas id="cf" aria-hidden="true"></canvas>
 <div id="edge" aria-hidden="true"></div>
+<button id="mus" aria-label="تشغيل الموسيقى">🎵</button>
+<div id="mhint" class="off">اضغطي على الشاشة لتشغيل الموسيقى 🎵</div>
 <section id="intro" aria-label="مرحباً بالعام الجديد">
   <div class="year" role="img" aria-label="2026 ثم 2027">
     <span class="dg g">2</span><span class="dg g">0</span><span class="dg g">2</span><span class="dg slot"><span class="d6 g">6</span><span class="d7 g">7</span></span>
@@ -343,6 +350,77 @@ button.pulse{animation:pulse 1.8s ease-in-out infinite}
     later(function(){fin.classList.add('on')},6500);
     later(startAuto,10500);
   }
+
+  /* Christmas music: public-domain carols synthesized with Web Audio */
+  var unlockedAt=0,ac=null,mst=null,noiseBuf=null,musicOn=false,nextStart=0,tuneIdx=0,mus=document.getElementById('mus'),mhint=document.getElementById('mhint');
+  var tunes=[
+    {bpm:132,mel:[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]],
+     bass:[[48,2],[55,2],[48,2],[55,2],[48,2],[55,2],[48,2],[55,2],[53,2],[60,2],[53,2],[48,2],[48,2],[55,2],[55,2],[55,2]]},
+    {bpm:116,mel:[[67,1],[72,1],[72,.5],[74,.5],[72,.5],[71,.5],[69,1],[69,1],[69,1],[74,1],[74,.5],[76,.5],[74,.5],[72,.5],[71,1],[67,1],[67,1],[76,1],[76,.5],[77,.5],[76,.5],[74,.5],[72,1],[69,1],[67,.5],[67,.5],[69,1],[74,1],[71,1],[72,3]],
+     bass:[[null,1],[48,3],[53,3],[55,3],[55,3],[48,3],[53,3],[55,3],[48,3]]}
+  ];
+  function mf(m){return 440*Math.pow(2,(m-69)/12)}
+  function bell(t,m,d,v){
+    var o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain(),end=t+Math.max(d*1.8,.7);
+    o.type='sine';o.frequency.value=mf(m);o2.type='sine';o2.frequency.value=mf(m)*2.76;g2.gain.value=.12;
+    o.connect(g);o2.connect(g2);g2.connect(g);g.connect(mst);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,end);
+    o.start(t);o2.start(t);o.stop(end+.05);o2.stop(end+.05);
+  }
+  function bassNote(t,m,d){
+    var o=ac.createOscillator(),g=ac.createGain();
+    o.type='triangle';o.frequency.value=mf(m-12);o.connect(g);g.connect(mst);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d*.95);
+    o.start(t);o.stop(t+d);
+  }
+  function jingle(t,v){
+    var s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+    s.buffer=noiseBuf;f.type='highpass';f.frequency.value=7000;s.connect(f);f.connect(g);g.connect(mst);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.1);
+    s.start(t);s.stop(t+.12);
+  }
+  function queueTune(){
+    var tn=tunes[tuneIdx%tunes.length],spb=60/tn.bpm,pos=0,i,total=0;
+    for(i=0;i<tn.mel.length;i++){bell(nextStart+pos*spb,tn.mel[i][0],tn.mel[i][1]*spb,.3);pos+=tn.mel[i][1]}
+    total=pos;pos=0;
+    for(i=0;i<tn.bass.length;i++){if(tn.bass[i][0])bassNote(nextStart+pos*spb,tn.bass[i][0],tn.bass[i][1]*spb);pos+=tn.bass[i][1]}
+    for(pos=0;pos<total;pos+=.5)jingle(nextStart+pos*spb,pos%1===0?.08:.045);
+    nextStart+=total*spb+.4;tuneIdx++;
+  }
+  function refreshIcon(){
+    var on=musicOn&&ac&&ac.state==='running';
+    mus.textContent=on?'🔊':'🔇';mus.setAttribute('aria-label',on?'إيقاف الموسيقى':'تشغيل الموسيقى');
+  }
+  function setMusic(on){
+    musicOn=on;mst.gain.setTargetAtTime(on?1:0,ac.currentTime,.05);refreshIcon();
+  }
+  function startMusic(){
+    var AC=window.AudioContext||window.webkitAudioContext,i,d;
+    if(!AC||ac)return;
+    try{ac=new AC()}catch(e){ac=null;return}
+    var comp=ac.createDynamicsCompressor(),dl=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain();
+    mst=ac.createGain();dl.delayTime.value=.27;fb.gain.value=.3;wet.gain.value=.25;
+    comp.connect(ac.destination);mst.connect(comp);mst.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(comp);
+    noiseBuf=ac.createBuffer(1,Math.floor(ac.sampleRate*.3),ac.sampleRate);d=noiseBuf.getChannelData(0);
+    for(i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    ac.onstatechange=function(){if(ac.state==='running'){unlockedAt=performance.now();mhint.classList.add('off')}refreshIcon()};
+    var rp=ac.resume();if(rp&&rp.catch)rp.catch(function(){});
+    nextStart=ac.currentTime+.15;queueTune();
+    setInterval(function(){if(ac.state==='running'&&nextStart-ac.currentTime<4)queueTune()},800);
+    setMusic(true);
+  }
+  mus.onclick=function(e){
+    e.stopPropagation();
+    if(!ac||performance.now()-unlockedAt<700)return;
+    if(ac.state!=='running'){ac.resume();return}
+    setMusic(!musicOn);
+  };
+  function unlock(){if(ac&&ac.state!=='running'){var r=ac.resume();if(r&&r.catch)r.catch(function(){})}}
+  ['pointerdown','pointerup','touchstart','touchend','mousedown','click','keydown'].forEach(function(ev){addEventListener(ev,unlock,{passive:true})});
+  document.addEventListener('visibilitychange',function(){if(!ac)return;if(document.hidden)ac.suspend();else ac.resume()});
+  musicOn=true;startMusic();
+  setTimeout(function(){if(ac&&ac.state!=='running')mhint.classList.remove('off')},900);
+  setTimeout(function(){mhint.classList.add('off')},15000);
 
   /* intro: a rocket hits the 6, the 6 rises away and a 7 takes its place */
   var intro=document.getElementById('intro');
