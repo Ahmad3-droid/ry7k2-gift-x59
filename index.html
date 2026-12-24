@@ -237,6 +237,21 @@ body.intro main{opacity:0;pointer-events:none}
 .lite #aur,html.lite #aur{display:none}
 @media (prefers-color-scheme:dark){#aur i{opacity:.16}}
 @media (prefers-reduced-motion:reduce){#aur i{animation:none}}
+/* friendship counter */
+.paper .friend{margin:22px 0 0;padding:14px 10px 16px;text-align:center;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,214,120,.14),rgba(214,60,100,.07))}
+.paper .friend p{margin:0;text-align:center}
+.paper .friend .fk{font-size:.95rem;opacity:.75}
+.paper .friend .fd{display:flex;justify-content:center;align-items:baseline;gap:8px;line-height:1.3;margin-top:4px}
+.paper .friend .fd b{font-family:"Cinzel Decorative","Reem Kufi",serif;font-size:3rem;color:var(--rose);font-variant-numeric:tabular-nums;animation:beat 2.8s ease-in-out infinite;display:inline-block}
+.paper .friend .fd span{font-size:1.25rem;font-weight:700}
+.paper .friend .fl2{font-weight:700;font-size:1.1rem}
+.paper .friend .fs{font-size:.95rem;opacity:.8;margin-top:2px}
+.friend .fc{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.friend .fc span{min-width:64px;padding:5px 6px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid var(--line);line-height:1.3}
+.friend .fc b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.friend .fc small{font-size:.75rem;opacity:.75}
+@media (prefers-color-scheme:dark){.friend .fc span{background:rgba(255,255,255,.08)}}
+@media (prefers-reduced-motion:reduce){.paper .friend .fd b{animation:none}}
 @keyframes roseOff{0%{transform:scale(1)}35%{transform:scale(1.35) rotate(8deg)}100%{transform:scale(0) rotate(50deg);opacity:0}}
 .spk2{position:absolute;left:50%;top:50%;margin:-9px;font-size:18px;line-height:1;font-style:normal;opacity:0;z-index:5}
 .env.open .spk2{animation:flyOut 1.2s .15s ease-out forwards}
@@ -314,7 +329,7 @@ button.pulse{animation:pulse 1.8s ease-in-out infinite}
 .signrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding-top:12px;border-top:1px dashed var(--line)}
 .signrow .sign{font-size:1.08rem!important;margin:0!important;padding:0!important;border:0!important}
 .seal{flex:0 0 104px;width:104px;height:104px;margin-left:2px;opacity:0;mix-blend-mode:multiply;transform:rotate(-12deg)}
-.show .seal{animation:stampIn .55s cubic-bezier(.2,1.5,.4,1) 9.3s forwards}
+.show .seal{animation:stampIn .55s cubic-bezier(.2,1.5,.4,1) 10.1s forwards}
 @keyframes stampIn{0%{opacity:0;transform:scale(2.6) rotate(-34deg)}55%{opacity:.95;transform:scale(.9) rotate(-10deg)}100%{opacity:.88;transform:scale(1) rotate(-12deg)}}
 @media (prefers-reduced-motion:reduce){.show .seal{animation:none;opacity:.88}}
 .paper p.night{margin:6px 0 0;text-align:center;color:var(--muted)}
@@ -477,7 +492,14 @@ i.rp{position:absolute;border-radius:50%;width:240px;height:240px;background:rgb
       <p class="step" style="animation-delay:6.4s">و اي تطبيق انتي بدك ياه و بساعدك في دراستك حكيني و تكرم عينك،✨🤝</p>
       <p class="step" style="animation-delay:7.1s">و اهم شي دراستك يا ريما و نشالله شوفك في اي مكان بتحبي تكوني فيه ✨🤝</p>
       <p class="step" style="animation-delay:7.8s">و نشالله شوفك عم تحققي احلامك و نلتقي ب المانيا 🤝✨</p>
-      <div class="signrow step" style="animation-delay:8.5s"><p class="sign">مع تحياتي رفيقك احمد منصور🤝</p>
+      <div class="friend step" style="animation-delay:8.5s">
+        <p class="fk">صداقتنا بدأت <bdi>1/1/2021</bdi></p>
+        <p class="fd"><b id="frDays">0</b> <span id="frUnit">يومًا</span></p>
+        <p class="fl2">ونحن أصدقاء 🤍</p>
+        <p class="fs" id="frSince"></p>
+        <div class="fc"><span><b id="frH">00</b><small>ساعة</small></span><span><b id="frM">00</b><small>دقيقة</small></span><span><b id="frS">00</b><small>ثانية</small></span></div>
+      </div>
+      <div class="signrow step" style="animation-delay:9.3s"><p class="sign">مع تحياتي رفيقك احمد منصور🤝</p>
         <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="ختم: أصدقاء للأبد">
           <defs><filter id="inkf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.75" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></defs>
           <g filter="url(#inkf)" fill="none" stroke="#b3262e" stroke-linecap="round">
@@ -486,11 +508,11 @@ i.rp{position:absolute;border-radius:50%;width:240px;height:240px;background:rgb
             <g fill="#b3262e" stroke="none" font-size="10" text-anchor="middle"><text x="60" y="25">★ ★ ★</text><text x="60" y="102">★ ★ ★</text><text x="19" y="64">★</text><text x="101" y="64">★</text></g>
           </g>
         </svg></div>
-      <p class="night step" style="animation-delay:9.1s">تصبحي على خير ✨</p>
+      <p class="night step" style="animation-delay:9.9s">تصبحي على خير ✨</p>
     </article>
     <div class="actions">
-      <p class="hint step" style="animation-delay:9.6s">اضغطي على المزيد من الألعاب النارية 👇</p>
-      <div class="step" style="animation-delay:10s"><button id="boom" class="pulse">المزيد من الألعاب النارية 🎆</button></div>
+      <p class="hint step" style="animation-delay:10.3s">اضغطي على المزيد من الألعاب النارية 👇</p>
+      <div class="step" style="animation-delay:10.7s"><button id="boom" class="pulse">المزيد من الألعاب النارية 🎆</button></div>
     </div>
   </section>
 </main>
@@ -859,7 +881,7 @@ i.rp{position:absolute;border-radius:50%;width:240px;height:240px;background:rgb
         o=galStars[i];
         if(i<tg.length){
           var pc=morphCols[tg[i].v>205?3:(tg[i].v>150?2:(tg[i].v>100?1:0))];
-          o.tx=tg[i].x;o.ty=tg[i].y;o.tc=pc[Math.floor(Math.random()*pc.length)];o.tv=tg[i].v/255;o.rk=i/tg.length;o.tr=3+o.rk*3.4;o.dur=2+Math.random()*.7;o.ts=o.tr-o.dur;o.px0=undefined;o.ow=Math.random()*2-1;o.tn=1+Math.random()*.45;
+          o.tx=tg[i].x;o.ty=tg[i].y;o.tc=pc[Math.floor(Math.random()*pc.length)];o.tv=tg[i].v/255;o.rk=i/tg.length;o.tr=3.1+o.rk*3.5+Math.random()*.2;o.ts=.35+Math.random()*1.1;o.dur=o.tr-o.ts;o.vr=.12+.95*Math.pow(Math.random(),.85);o.va=(Math.random()<.5?0:3.1416)-1.4+4.4*o.vr+g4()*(.16+.1/(o.vr+.25));o.px0=undefined;o.ow=Math.random()*2-1;o.tn=1+Math.random()*.45;
         }else{delete o.tx;o.ts=1e9}
       }
       /* a fine gradient-mapped copy of the photo that fades in under the stars, for true-to-photo detail */
@@ -877,17 +899,23 @@ i.rp{position:absolute;border-radius:50%;width:240px;height:240px;background:rgb
     im.src=PORTRAIT;
   }
   var gtx=0,gty=0,galTopY=100,GCP=Math.cos(-.38),GSP=Math.sin(-.38),PI2=6.2832;
+  /* while the portrait is being built the galaxy spins up: extra angle and angular speed, tm seconds after the button */
+  var SPIN=1.5,SPT=1.2;
+  function galSpin(tm){var k=reduce?.25:1;if(tm<=0)return 0;return k*SPIN*(tm<SPT?tm*tm/(2*SPT):tm-SPT/2)}
+  function galW(tm){var k=reduce?.25:1;return (reduce?.04:.12)+k*SPIN*Math.min(1,Math.max(0,tm)/SPT)}
   /* where a galaxy star is at time t (tm seconds after the button): the whole galaxy rises and shrinks a little */
   function galPos(o,t,tm){
-    var rot=t*(reduce?.04:.12),R=galR*(.3+.7*ease3(Math.min(1,t/2.6))),ri=tm>0?ease3(Math.min(1,tm/1.2)):0,cy=galCy+(galTopY-galCy)*ri,a=o.th+rot,x,y;
+    var rot=t*(reduce?.04:.12)+galSpin(tm),R=galR*(.3+.7*ease3(Math.min(1,t/2.6))),ri=tm>0?ease3(Math.min(1,tm/1.2)):0,cy=galCy+(galTopY-galCy)*ri,a=o.th+rot,x,y;
     R*=1-.38*ri;x=Math.cos(a)*o.r*R;y=Math.sin(a)*o.r*R*.5;
     gtx=W/2+x*GCP-y*GSP;gty=cy+x*GSP+y*GCP;
   }
   function galFrame(now){
     if(!galOn)return;
-    var t=(now-galT0)/1000,rot=t*(reduce?.04:.12),grow=ease3(Math.min(1,t/2.6)),R=galR*(.3+.7*grow),i,o,a,x,y,g,gx0,gy0,u,half,bs,e1,e2,th,rho;
+    var t=(now-galT0)/1000,rot,grow=ease3(Math.min(1,t/2.6)),R=galR*(.3+.7*grow),i,o,a,x,y,g,gx0,gy0,u,half,bs,e1,th,rho;
     var tm=galMorph?(now-galMT)/1000:0,m=galMorph?Math.min(1,tm/1.4):0,ri=galMorph?ease3(Math.min(1,tm/1.2)):0,gCy=galCy+(galTopY-galCy)*ri,cxx=W/2;
-    var cd=galMorph?Math.min(1,Math.max(0,(tm-.65)/3.6)):0,pu=galMorph?Math.min(1,Math.max(0,(tm-3)/3.4)):0;
+    rot=t*(reduce?.04:.12)+galSpin(tm);
+    /* the galaxy stays visible and spinning while it pours into the picture, and fades as the picture completes */
+    var cd=galMorph?Math.min(1,Math.max(0,(tm-1.2)/5.2)):0,pu=galMorph?Math.min(1,Math.max(0,(tm-3.1)/3.6)):0;
     R*=1-.38*ri;
     galx.setTransform(dpr,0,0,dpr,0,0);galx.clearRect(0,0,W,H);
     galx.globalCompositeOperation='source-over';
@@ -916,28 +944,34 @@ i.rp{position:absolute;border-radius:50%;width:240px;height:240px;background:rgb
         galx.globalAlpha=.52*Math.min(1,(kk+1)/7);galx.drawImage(galPort.c,0,s0,pw2,s1-s0,galPort.x,y0,galPort.w,y1-y0);
       }
     }
-    var pcx=galPort?galPort.x+galPort.w/2:0,pcy=galPort?galPort.y+galPort.h/2:0,phx=galPort?galPort.w/2:1,phy=galPort?galPort.h/2:1;
+    var pcx=galPort?galPort.x+galPort.w/2:0,pcy=galPort?galPort.y+galPort.h/2:0,Rv=galPort?Math.min(W*.6,galPort.h*.62):0,spin=galMorph?t*(reduce?.04:.12)+galSpin(tm)*1.25:0;
+    /* glowing heart of the spinning galaxy around the picture */
+    if(galMorph&&galPort){
+      var vf=Math.min(1,Math.max(0,(tm-.9)/1.2))*(1-Math.min(1,Math.max(0,(tm-3.4)/2.6)));
+      if(vf>0){galx.save();galx.translate(pcx,pcy);galx.rotate(-.38);galx.scale(1,.56);galx.rotate(spin-1.4);galx.globalAlpha=.55*vf;var hv=galTex?galTex.width*(Rv/(galTex.width*.46))/2:0;if(galTex)galx.drawImage(galTex,-hv,-hv,hv*2,hv*2);galx.restore()}
+    }
     for(i=0;i<galStars.length;i++){
       o=galStars[i];u=0;
       var al=(.3+.5*(.5+.5*Math.sin(t*2+o.tw)))*Math.min(1,t/1.2),col=o.c,sz=o.s;
       if(galMorph&&o.tx!==undefined){
         if(tm<o.ts){galPos(o,t,tm);gx0=gtx;gy0=gty}
         else{
-          if(o.px0===undefined){
-            galPos(o,t-(tm-o.ts),o.ts);o.px0=gtx;o.py0=gty;
-            var n0x=(gtx-pcx)/phx,n0y=(gty-pcy)/phy,n1x=(o.tx-pcx)/phx,n1y=(o.ty-pcy)/phy,d1;
-            o.a0=Math.atan2(n0y,n0x);o.r0=Math.sqrt(n0x*n0x+n0y*n0y);o.r1=Math.sqrt(n1x*n1x+n1y*n1y);
-            d1=Math.atan2(n1y,n1x)-o.a0;d1=((d1%PI2)+PI2)%PI2;o.da=d1+PI2*o.tn;
+          u=Math.min(1,(tm-o.ts)/o.dur);
+          if(u<1){
+            /* 1) leave the top galaxy  2) spin with a spiral galaxy around the picture  3) settle into place */
+            var th2=o.va+spin,vx=Math.cos(th2)*o.vr*Rv,vy=Math.sin(th2)*o.vr*Rv*.56;
+            var qx=pcx+vx*GCP-vy*GSP,qy=pcy+vx*GSP+vy*GCP;
+            e1=Math.min(1,(tm-o.ts)/1.5);e1=e1*e1*(3-2*e1);
+            if(e1<1){galPos(o,t,tm);qx=gtx+(qx-gtx)*e1;qy=gty+(qy-gty)*e1}
+            rho=Math.max(0,1-(o.tr-tm)/1.1);rho=rho*rho*(3-2*rho);
+            gx0=qx+(o.tx-qx)*rho;gy0=qy+(o.ty-qy)*rho;u=Math.min(.999,rho);
           }
-          u=Math.min(1,(tm-o.ts)/o.dur);e1=u*u*(3-2*u);e2=u<.5?2*u*u:1-2*(1-u)*(1-u);
-          th=o.a0+o.da*e1;rho=o.r0+(o.r1-o.r0)*e2;
-          gx0=pcx+Math.cos(th)*rho*phx;gy0=pcy+Math.sin(th)*rho*phy;
-          if(u>=1){gx0=o.tx+Math.sin(t*1.7+o.tw)*.5;gy0=o.ty+Math.cos(t*1.5+o.tw)*.5}
-          col=u>.8?o.tc:(u>.4?o.c:'#f4eaff');
-          sz=(1-u)*1.8+u*(o.s>2?1.55:1.1);
-          al=u<1?Math.min(1,al*1.1+.2*Math.sin(u*3.1416)):(.22+.78*Math.pow(o.tv,1.15))*(.72+.28*Math.sin(t*3.2+o.tw*5));
+          else{gx0=o.tx+Math.sin(t*1.7+o.tw)*.5;gy0=o.ty+Math.cos(t*1.5+o.tw)*.5}
+          col=u>.8?o.tc:o.c;
+          sz=(1-u)*(o.s>2?2:1.25)+u*(o.s>2?1.55:1.1);
+          al=u<1?Math.min(1,.4+.35*al+.25*u):(.22+.78*Math.pow(o.tv,1.15))*(.72+.28*Math.sin(t*3.2+o.tw*5));
         }
-      }else if(galMorph){galPos(o,t,tm);gx0=gtx;gy0=gty;al*=1-.85*m}
+      }else if(galMorph){galPos(o,t,tm);gx0=gtx;gy0=gty;al*=1-cd}
       else{
         a=o.th+rot;x=Math.cos(a)*o.r*R;y=Math.sin(a)*o.r*R*.5;
         gx0=cxx+x*GCP-y*GSP;gy0=gCy+x*GSP+y*GCP;
@@ -1191,6 +1225,46 @@ i.rp{position:absolute;border-radius:50%;width:240px;height:240px;background:rgb
     d.className='rp';d.style.left=(ev.clientX-r.left)+'px';d.style.top=(ev.clientY-r.top)+'px';
     b.appendChild(d);setTimeout(function(){d.remove()},700);
   },true);
+  /* friendship counter: recomputed from today's date, so it grows by one every day on its own */
+  (function(){
+    var $=function(i){return document.getElementById(i)},countT=null,raf=0,counting=false;
+    function parts(){
+      var n=new Date();
+      return {days:Math.max(0,Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2021,0,1))/86400000)),y:n.getFullYear()-2021,m:n.getMonth(),d:n.getDate()-1,h:n.getHours(),mi:n.getMinutes(),s:n.getSeconds()};
+    }
+    function word(n,one,two,few,many,sing){
+      if(n===1)return one;if(n===2)return two;
+      var r=n%100;return n+' '+(r>=3&&r<=10?few:(r>=11?many:sing));
+    }
+    function two(n){return (n<10?'0':'')+n}
+    function tick(){
+      var p=parts(),r=p.days%100,list=[];
+      if(!counting)$('frDays').textContent=p.days;
+      $('frUnit').textContent=r>=3&&r<=10?'أيام':(r>=11?'يومًا':'يوم');
+      if(p.y>0)list.push(word(p.y,'سنة واحدة','سنتان','سنوات','سنة','سنة'));
+      if(p.m>0)list.push(word(p.m,'شهر واحد','شهران','أشهر','شهرًا','شهر'));
+      if(p.d>0)list.push(word(p.d,'يوم واحد','يومان','أيام','يومًا','يوم'));
+      $('frSince').textContent=list.join(' و');
+      $('frH').textContent=two(p.h);$('frM').textContent=two(p.mi);$('frS').textContent=two(p.s);
+    }
+    function countUp(){
+      var end=parts().days,t0=null;
+      function step(ts){
+        if(t0===null)t0=ts;var u=Math.min(1,(ts-t0)/1700),e=1-Math.pow(1-u,3);
+        $('frDays').textContent=Math.round(end*e);
+        if(u<1)raf=requestAnimationFrame(step);else{counting=false;tick()}
+      }
+      raf=requestAnimationFrame(step);
+    }
+    var dc=$('decree'),was=false;
+    new MutationObserver(function(){
+      var on=dc.classList.contains('show');
+      if(on===was)return;was=on;
+      clearTimeout(countT);cancelAnimationFrame(raf);counting=false;
+      if(on){counting=true;$('frDays').textContent='0';countT=setTimeout(countUp,8700)}else tick();
+    }).observe(dc,{attributes:true,attributeFilter:['class']});
+    tick();setInterval(tick,1000);
+  })();
   function openLock(){
     try{sessionStorage.setItem('rima_ok','1')}catch(e){}
     lock.classList.add('off');lock.setAttribute('aria-hidden','true');
